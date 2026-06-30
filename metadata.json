@@ -1,0 +1,6 @@
+{
+  "name": "Jos Coffee Corner",
+  "description": "A sophisticated coffee landing page and ordering applet celebrating Jos Highland specialty coffee, fresh pastries, and calm mornings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
