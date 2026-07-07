@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   Clock, Coffee, CheckCircle, RefreshCcw, Compass, ArrowRight,

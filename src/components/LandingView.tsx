@@ -3,8 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from "react";
 import { motion } from 'motion/react';
 import { Coffee, Flame } from 'lucide-react';
+import { db } from "../firebase";
+import { collection, addDoc } from "firebase/firestore";
 
 interface LandingViewProps {
   onOrderNowClick: () => void;
@@ -19,6 +22,27 @@ export default function LandingView({
   hasActiveOrders,
   hasPastOrders
 }: LandingViewProps) {
+   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  try {
+    await addDoc(collection(db, "contacts"), {
+      name,
+      email,
+      createdAt: new Date(),
+    });
+
+    alert("Message sent successfully!");
+
+    setName("");
+    setEmail("");
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong.");
+  }
+};
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center p-0 m-0 bg-cream overflow-hidden">
       
@@ -100,7 +124,7 @@ export default function LandingView({
       Send us your name and email, and we will reach out with today’s coffee and pastry options.
     </p>
 
-    <form className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label
           htmlFor="contact-name"
@@ -111,6 +135,8 @@ export default function LandingView({
         <input
           id="contact-name"
           type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
           placeholder="Your name"
           className="w-full rounded-lg border border-[#D9C7B8] bg-white px-4 py-3 font-sans text-sm text-[#3E2723] outline-none focus:border-[#6F4E37]"
         />
@@ -126,13 +152,15 @@ export default function LandingView({
         <input
           id="contact-email"
           type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
           className="w-full rounded-lg border border-[#D9C7B8] bg-white px-4 py-3 font-sans text-sm text-[#3E2723] outline-none focus:border-[#6F4E37]"
         />
       </div>
 
       <button
-        type="button"
+        type="submit"
         className="w-full bg-[#6F4E37] hover:bg-[#5A3825] text-cream px-6 py-4 font-sans text-xs font-bold uppercase tracking-widest transition-colors duration-300 rounded-lg"
       >
         Send Message
